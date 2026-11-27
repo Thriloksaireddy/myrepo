@@ -1,0 +1,15 @@
+import java.util.Random;
+
+public class RandomExample {
+    public static void main(String[] args) {
+        Random random = new Random();
+
+        int randInt = random.nextInt(100);        // 0–99
+        double randDouble = random.nextDouble();  // 0.0–1.0
+        boolean randBool = random.nextBoolean();  // true/false
+
+        System.out.println("Random int: " + randInt);
+        System.out.println("Random double: " + randDouble);
+        System.out.println("Random boolean: " + randBool);
+    }
+}
