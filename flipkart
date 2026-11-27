@@ -1,0 +1,27 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+// Function to generate a random alphanumeric code
+void generateRandomCode(char *code, int length) {
+    const char charset[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                           "abcdefghijklmnopqrstuvwxyz"
+                           "0123456789";
+    int charsetSize = strlen(charset);
+
+    for (int i = 0; i < length; i++) {
+        int key = rand() % charsetSize;
+        code[i] = charset[key];
+    }
+    code[length] = '\0'; // Null-terminate the string
+}
+
+int main() {
+    int length;
+
+    printf("Enter code length (1-100): ");
+    if (scanf("%d", &length) != 1 || length < 1 || length > 100) {
+        printf("Invalid input. Length must be between 1 and 100.\n");
+        return 1;
+    }
